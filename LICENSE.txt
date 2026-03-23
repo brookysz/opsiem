@@ -1,0 +1,23 @@
+﻿Copyright (c) 2026 Pablo Alejandro Sanchez Giraldo
+Cali, Valle del Cauca, Colombia
+Email: pablobrooky@gmail.com
+GitHub: github.com/brookysz
+Proyecto: OpSiem
+
+LOGO Y MARCA:
+El logo, nombre "OpSiem" y todos los assets visuales
+son propiedad exclusiva de Pablo Alejandro Sanchez Giraldo.
+No se permite su uso, copia o reproduccion sin
+autorizacion expresa y escrita del autor.
+
+CONTENIDO DE ESTE REPOSITORIO:
+La documentacion, capacidades y descripcion del producto
+se comparten con fines informativos unicamente.
+El codigo fuente no se incluye en este repositorio.
+
+Dependencias open source utilizadas:
+- Wazuh (GPL v2) — wazuh.com
+- Kubernetes (Apache 2.0) — kubernetes.io
+- Grafana (AGPL v3) — grafana.com
+- OpenSearch (Apache 2.0) — opensearch.org
+- Prometheus (Apache 2.0) — prometheus.io

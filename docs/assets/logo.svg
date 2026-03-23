@@ -1,0 +1,32 @@
+<svg width="400" height="480" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="400" height="480" fill="#101010" rx="15"/>
+
+  <path d="M200 30 L330 80 L360 220 L270 340 L200 390 L130 340 L40 220 L70 80 Z" 
+        fill="none" stroke="#00E5FF" stroke-width="14" stroke-linejoin="miter" filter="url(#glow)"/>
+
+  <path d="M200 190 M200 100 L200 280 M110 190 L290 190 M135 125 L265 255 M135 255 L265 125" 
+        stroke="#00E5FF" stroke-width="2" opacity="0.4"/>
+  
+  <circle cx="200" cy="190" r="90" fill="none" stroke="#00E5FF" stroke-width="3" stroke-dasharray="15,10" filter="url(#glow)"/>
+  <circle cx="200" cy="190" r="60" fill="none" stroke="#00E5FF" stroke-width="2" stroke-dasharray="8,6" opacity="0.6"/>
+  
+  <path d="M200 190 L200 100 A90 90 0 0 1 290 190 Z" fill="#00E5FF" opacity="0.2" />
+  <line x1="200" y1="190" x2="290" y2="100" stroke="#00E5FF" stroke-width="6" stroke-linecap="square" filter="url(#glow)"/>
+
+  <circle cx="200" cy="190" r="12" fill="#101010" stroke="#00E5FF" stroke-width="3"/>
+  <circle cx="200" cy="190" r="6" fill="#00E5FF" filter="url(#glow)"/>
+
+  <text x="200" y="450" font-family="'Courier New', Courier, monospace" font-size="52" text-anchor="middle" fill="#00E5FF" filter="url(#glow)">
+    <tspan font-weight="900">Op</tspan><tspan font-weight="100">Siem</tspan>
+  </text>
+</svg>
