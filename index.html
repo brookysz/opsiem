@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpSiem — SIEM/XDR Open Source para PYMES colombianas</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --cyan: #00E5FF;
+    --cyan-dim: rgba(0,229,255,0.15);
+    --cyan-border: rgba(0,229,255,0.3);
+    --bg: #0a0a0f;
+    --bg2: #101018;
+    --bg3: #13131e;
+    --text: #e0e0e0;
+    --text-dim: #888;
+    --green: #00ff88;
+    --amber: #ffaa00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, rgba(0,229,255,0.06) 0%, transparent 70%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .logo-wrap {
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  .logo-wrap img {
+    width: 200px;
+    filter: drop-shadow(0 0 20px rgba(0,229,255,0.5));
+  }
+
+  .hero h1 {
+    font-family: 'Courier Prime', monospace;
+    font-size: clamp(48px, 8vw, 80px);
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--cyan);
+    text-shadow: 0 0 30px rgba(0,229,255,0.5), 0 0 60px rgba(0,229,255,0.2);
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span {
+    font-weight: 300;
+    opacity: 0.8;
+  }
+
+  .tagline {
+    font-size: clamp(14px, 2vw, 18px);
+    color: var(--text-dim);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-desc {
+    max-width: 600px;
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 40px;
+    opacity: 0.9;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .badge {
+    padding: 6px 14px;
+    border: 1px solid var(--cyan-border);
+    border-radius: 4px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--cyan);
+    background: var(--cyan-dim);
+    font-family: 'Courier Prime', monospace;
+  }
+
+  .badge.green { color: var(--green); border-color: rgba(0,255,136,0.3); background: rgba(0,255,136,0.08); }
+  .badge.amber { color: var(--amber); border-color: rgba(255,170,0,0.3); background: rgba(255,170,0,0.08); }
+
+  .cta-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Courier Prime', monospace;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--cyan);
+    color: #000;
+    border: 2px solid var(--cyan);
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0,229,255,0.3);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cyan);
+    border: 2px solid var(--cyan-border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 0 20px rgba(0,229,255,0.2);
+  }
+
+  /* SECCIONES */
+  section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.7;
+  }
+
+  h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 600;
+    margin-bottom: 48px;
+    color: #fff;
+  }
+
+  h2 span { color: var(--cyan); }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan-border), transparent);
+    margin: 0;
+  }
+
+  /* CAPACIDADES */
+  .caps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .cap-card {
+    padding: 28px;
+    border: 1px solid var(--cyan-border);
+    border-radius: 8px;
+    background: var(--bg2);
+    transition: all 0.2s;
+  }
+
+  .cap-card:hover {
+    border-color: var(--cyan);
+    background: var(--bg3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,229,255,0.1);
+  }
+
+  .cap-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  .cap-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--cyan);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .cap-card p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* DISPOSITIVOS */
+  .devices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .device-group h3 {
+    font-family: 'Courier Prime', monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--cyan-border);
+  }
+
+  .device-list {
+    list-style: none;
+  }
+
+  .device-list li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--text-dim);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .device-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    opacity: 0.6;
+    flex-shrink: 0;
+  }
+
+  /* FLUJO */
+  .flow {
+    background: var(--bg2);
+    border: 1px solid var(--cyan-border);
+    border-radius: 8px;
+    padding: 40px;
+    font-family: 'Courier Prime', monospace;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .flow-step:last-child { margin-bottom: 0; }
+
+  .flow-num {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--cyan);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--cyan);
+    flex-shrink: 0;
+  }
+
+  .flow-content h4 {
+    font-size: 14px;
+    color: var(--cyan);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+
+  .flow-content p {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .flow-arrow {
+    margin-left: 52px;
+    color: var(--cyan-border);
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  /* STACK */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .stack-item {
+    padding: 16px 20px;
+    border: 1px solid var(--cyan-border);
+    border-radius: 6px;
+    background: var(--bg2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stack-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .stack-func {
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .stack-free {
+    font-size: 11px;
+    color: var(--green);
+    font-family: 'Courier Prime', monospace;
+    letter-spacing: 1px;
+  }
+
+  /* SEGURIDAD */
+  .sec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .sec-item {
+    padding: 18px 22px;
+    border-left: 3px solid var(--cyan);
+    background: var(--bg2);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .sec-item h4 {
+    font-size: 14px;
+    color: var(--cyan);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .sec-item p {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  /* CONTACTO */
+  .contact-box {
+    text-align: center;
+    padding: 60px 40px;
+    border: 1px solid var(--cyan-border);
+    border-radius: 8px;
+    background: var(--bg2);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(0,229,255,0.06) 0%, transparent 60%);
+  }
+
+  .contact-box h2 {
+    margin-bottom: 16px;
+  }
+
+  .contact-box p {
+    color: var(--text-dim);
+    margin-bottom: 32px;
+    font-size: 17px;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    padding: 12px 28px;
+    border: 1px solid var(--cyan-border);
+    border-radius: 4px;
+    color: var(--cyan);
+    text-decoration: none;
+    font-family: 'Courier Prime', monospace;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--cyan);
+    background: var(--cyan-dim);
+    box-shadow: 0 0 16px rgba(0,229,255,0.15);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    color: var(--text-dim);
+    font-size: 13px;
+    font-family: 'Courier Prime', monospace;
+    letter-spacing: 1px;
+  }
+
+  footer span { color: var(--cyan); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    section { padding: 60px 16px; }
+    .flow { padding: 24px; }
+    .contact-box { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="logo-wrap">
+    <img src="docs/assets/logo.svg" alt="OpSiem Logo"/>
+  </div>
+  <h1>Op<span>Siem</span></h1>
+  <p class="tagline">Open Source SIEM / XDR</p>
+  <p class="hero-desc">
+    Seguridad empresarial real para PYMES colombianas.
+    Detecta amenazas, responde automaticamente y explica
+    cada alerta en espanol.
+  </p>
+  <div class="badges">
+    <span class="badge">Wazuh 4.14</span>
+    <span class="badge">Kubernetes</span>
+    <span class="badge">Grafana</span>
+    <span class="badge green">100% Open Source</span>
+    <span class="badge amber">Hecho en Colombia</span>
+    <span class="badge">En desarrollo</span>
+  </div>
+  <div class="cta-group">
+    <a href="#capacidades" class="btn btn-primary">Ver capacidades</a>
+    <a href="#contacto" class="btn btn-secondary">Contactar</a>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- QUE ES -->
+<section id="que-es">
+  <p class="section-label">// descripcion</p>
+  <h2>Que es <span>OpSiem</span>?</h2>
+  <div class="caps-grid">
+    <div class="cap-card">
+      <div class="cap-icon">🛡️</div>
+      <h3>Proteccion real</h3>
+      <p>Plataforma SIEM/XDR construida sobre tecnologia open source, disenada para PYMES colombianas que necesitan seguridad empresarial sin costos de licencias elevados.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">🤖</div>
+      <h3>IA en espanol</h3>
+      <p>Cada alerta es analizada por inteligencia artificial que genera explicaciones en espanol claro. Sin tecnicismos. Directo al punto.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">⚡</div>
+      <h3>Respuesta automatica</h3>
+      <p>Detecta y responde a amenazas en menos de 30 segundos. Bloqueo automatico de IPs, aislamiento de equipos y notificacion inmediata.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAPACIDADES -->
+<section id="capacidades">
+  <p class="section-label">// funcionalidades</p>
+  <h2><span>Capacidades</span> principales</h2>
+  <div class="caps-grid">
+    <div class="cap-card">
+      <div class="cap-icon">👁️</div>
+      <h3>Monitoreo 24/7</h3>
+      <p>Vigilancia continua de equipos, servidores y dispositivos de red. Cualquier actividad sospechosa es detectada y registrada en tiempo real.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">🔍</div>
+      <h3>Deteccion de amenazas</h3>
+      <p>Identifica ataques de fuerza bruta, malware, ransomware, accesos no autorizados, movimiento lateral y exfiltracion de datos.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">📋</div>
+      <h3>Cumplimiento normativo</h3>
+      <p>Reportes automaticos para Ley 1581, PCI DSS, HIPAA, GDPR y NIST 800-53. Evidencia documentada para auditorias.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">🔒</div>
+      <h3>Integridad de archivos</h3>
+      <p>Alerta inmediata cuando un archivo critico del sistema es modificado, eliminado o creado sin autorizacion.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">📊</div>
+      <h3>Reportes ejecutivos</h3>
+      <p>Informe semanal automatico en PDF enviado al gerente con el estado de seguridad, alertas relevantes y recomendaciones.</p>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">🌐</div>
+      <h3>Filtrado web por VLAN</h3>
+      <p>Reglas diferentes por segmento de red. Empleados, gerencia y visitantes con politicas de navegacion independientes.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- DISPOSITIVOS -->
+<section id="dispositivos">
+  <p class="section-label">// integraciones</p>
+  <h2>Dispositivos <span>compatibles</span></h2>
+  <p style="color:var(--text-dim);margin-bottom:40px;font-size:15px;">
+    OpSiem se integra con los equipos que tu empresa ya tiene instalados, sin necesidad de reemplazar infraestructura existente.
+  </p>
+  <div class="devices-grid">
+    <div class="device-group">
+      <h3>Firewall / Router</h3>
+      <ul class="device-list">
+        <li>MikroTik — Syslog + API</li>
+        <li>Fortinet Fortigate — Syslog + API</li>
+        <li>OPNsense / pfSense</li>
+        <li>Huawei eKit</li>
+        <li>Otros — Syslog estandar</li>
+      </ul>
+    </div>
+    <div class="device-group">
+      <h3>Conectividad</h3>
+      <ul class="device-list">
+        <li>Aruba Instant On AP</li>
+        <li>Aruba Switch 1930</li>
+        <li>Otros con SNMP / Syslog</li>
+      </ul>
+    </div>
+    <div class="device-group">
+      <h3>Endpoints</h3>
+      <ul class="device-list">
+        <li>Windows 10 / 11 / Server</li>
+        <li>Linux (Ubuntu, CentOS)</li>
+        <li>macOS</li>
+        <li>Bitdefender GravityZone</li>
+      </ul>
+    </div>
+    <div class="device-group">
+      <h3>Nube y contenedores</h3>
+      <ul class="device-list">
+        <li>Docker / Kubernetes</li>
+        <li>Amazon Web Services</li>
+        <li>Google Cloud Platform</li>
+        <li>Microsoft Azure</li>
+        <li>Office 365</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FLUJO -->
+<section id="automatizacion">
+  <p class="section-label">// respuesta automatica</p>
+  <h2>Como <span>responde</span> OpSiem</h2>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num">01</div>
+      <div class="flow-content">
+        <h4>Deteccion inmediata</h4>
+        <p>Wazuh detecta la amenaza en menos de 5 segundos y la clasifica por severidad.</p>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-num">02</div>
+      <div class="flow-content">
+        <h4>Bloqueo automatico</h4>
+        <p>La IP atacante es bloqueada en el router o firewall de la empresa sin intervencion humana.</p>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-num">03</div>
+      <div class="flow-content">
+        <h4>Notificacion instantanea</h4>
+        <p>El administrador recibe un ticket en el sistema de soporte y una notificacion por Telegram o email.</p>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-num">04</div>
+      <div class="flow-content">
+        <h4>Explicacion en espanol</h4>
+        <p>La IA genera un resumen claro: que ocurrio, de donde vino el ataque y que se hizo para detenerlo.</p>
+      </div>
+    </div>
+    <div class="flow-arrow">↓</div>
+    <div class="flow-step">
+      <div class="flow-num">05</div>
+      <div class="flow-content">
+        <h4>Reporte semanal</h4>
+        <p>Cada lunes el gerente recibe un PDF con el estado de seguridad de la semana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SEGURIDAD -->
+<section id="seguridad">
+  <p class="section-label">// arquitectura de seguridad</p>
+  <h2>Seguridad en <span>cada capa</span></h2>
+  <div class="sec-grid">
+    <div class="sec-item">
+      <h4>Firewall + WAF</h4>
+      <p>Solo puertos necesarios abiertos. Proteccion contra DDoS y ataques web.</p>
+    </div>
+    <div class="sec-item">
+      <h4>VPN WireGuard</h4>
+      <p>El panel de administracion solo es accesible desde VPN cifrada.</p>
+    </div>
+    <div class="sec-item">
+      <h4>SSL/TLS</h4>
+      <p>Todo el trafico va cifrado con certificado de autoridad reconocida.</p>
+    </div>
+    <div class="sec-item">
+      <h4>2FA obligatorio</h4>
+      <p>Usuario + contrasena + codigo del celular en todas las interfaces web.</p>
+    </div>
+    <div class="sec-item">
+      <h4>RBAC por empresa</h4>
+      <p>Cada empresa ve unicamente sus propios datos y alertas.</p>
+    </div>
+    <div class="sec-item">
+      <h4>Logs de auditoria</h4>
+      <p>Cada accion de cada usuario queda registrada con fecha y hora.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- STACK -->
+<section id="stack">
+  <p class="section-label">// tecnologia</p>
+  <h2>Stack <span>100% Open Source</span></h2>
+  <p style="color:var(--text-dim);margin-bottom:32px;font-size:15px;">
+    Sin costos de licencia. Sin dependencia de proveedores. Total transparencia.
+  </p>
+  <div class="stack-grid">
+    <div class="stack-item">
+      <span class="stack-name">Wazuh 4.14</span>
+      <span class="stack-func">SIEM / XDR</span>
+      <span class="stack-free">GPL v2 — gratis</span>
+    </div>
+    <div class="stack-item">
+      <span class="stack-name">OpenSearch</span>
+      <span class="stack-func">Base de datos de logs</span>
+      <span class="stack-free">Apache 2.0 — gratis</span>
+    </div>
+    <div class="stack-item">
+      <span class="stack-name">Kubernetes</span>
+      <span class="stack-func">Orquestacion</span>
+      <span class="stack-free">Apache 2.0 — gratis</span>
+    </div>
+    <div class="stack-item">
+      <span class="stack-name">Grafana</span>
+      <span class="stack-func">Dashboards</span>
+      <span class="stack-free">AGPL v3 — gratis</span>
+    </div>
+    <div class="stack-item">
+      <span class="stack-name">Prometheus</span>
+      <span class="stack-func">Metricas</span>
+      <span class="stack-free">Apache 2.0 — gratis</span>
+    </div>
+    <div class="stack-item">
+      <span class="stack-name">n8n</span>
+      <span class="stack-func">Automatizacion</span>
+      <span class="stack-free">Apache 2.0 — gratis</span>
+    </div>
+    <div class="stack-item">
+      <span class="stack-name">Ollama + Llama3</span>
+      <span class="stack-func">IA local en espanol</span>
+      <span class="stack-free">MIT — gratis</span>
+    </div>
+    <div class="stack-item">
+      <span class="stack-name">WireGuard</span>
+      <span class="stack-func">VPN administracion</span>
+      <span class="stack-free">GPL v2 — gratis</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contact-box">
+    <p class="section-label">// contacto</p>
+    <h2>Protege tu <span>empresa</span></h2>
+    <p>Cali, Valle del Cauca, Colombia<br>ServinformaticaTobon</p>
+    <div class="contact-links">
+      <a href="mailto:pablobrooky@gmail.com" class="contact-link">
+        pablobrooky@gmail.com
+      </a>
+      <a href="https://github.com/brookysz/opsiem" class="contact-link" target="_blank">
+        github.com/brookysz/opsiem
+      </a>
+      <a href="docs/capacidades_siem.pdf" class="contact-link" target="_blank">
+        Descargar capacidades PDF
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <span>OpSiem</span> — Seguridad real para empresas reales<br>
+    Copyright 2026 Pablo Alejandro Sanchez Giraldo — Cali, Colombia<br>
+    Todos los derechos reservados
+  </p>
+</footer>
+
+</body>
+</html>
