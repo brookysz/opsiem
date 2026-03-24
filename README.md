@@ -65,7 +65,6 @@ Detecta amenazas en tiempo real, responde automaticamente y explica cada alerta 
 |---|---|---|
 | Gerente | Dashboard ejecutivo | Resumen semanal, cumplimiento, tendencias |
 | Tecnico | Wazuh Dashboard | Alertas tiempo real, agentes, vulnerabilidades |
-| Administrador | Acceso completo | Todos los clientes, configuracion global |
 
 ---
 
@@ -81,6 +80,7 @@ OpSiem se integra con los equipos que tu empresa ya tiene sin reemplazar infraes
 | Fortinet Fortigate | Syslog + FortiAPI — respuesta activa |
 | OPNsense / pfSense | Syslog + Suricata IDS/IPS |
 | Huawei eKit | Syslog |
+| Otros fabricantes | Syslog / SNMP | Compatible si soporta protocolos estandar |
 
 ### Conectividad
 
@@ -167,20 +167,6 @@ Toda la plataforma esta construida sobre software open source sin costos de lice
 | Inteligencia Artificial | Ollama + Llama3 | Analisis en espanol |
 | VPN | WireGuard | Administracion segura |
 | Backup | Velero + MinIO | Respaldo automatico |
-
----
-
-## Por que OpSiem?
-
-| | OpSiem | Fortinet FortiSIEM | Sophos XDR |
-|---|---|---|---|
-| Precio mensual | Desde $50.000 COP | Desde $4.000.000 COP | Desde $2.500.000 COP |
-| Soporte | Espanol colombiano | Ingles | Ingles |
-| Explicaciones IA | En espanol | No incluido | Limitado |
-| Integra equipos existentes | Si | Parcial | Parcial |
-| Sin contrato forzado | Si | Contrato anual | Contrato anual |
-| Datos en Colombia | Si (IFX Networks) | No garantizado | No garantizado |
-| Cumplimiento Ley 1581 | Si, documentado | No especifico | No especifico |
 
 ---
 
